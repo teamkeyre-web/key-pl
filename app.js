@@ -76,7 +76,8 @@ const views = {
 function dealsView(title, sub, pick) {
   return header(title) + `<div class="body"><div class="sub">${sub} · will come from the P&amp;S files</div>` +
     S.deals.map((d, i) => `<button class="card" onclick="go('#/deal/${i}')"><div class="row"><div class="t">${esc(d.a)}</div><span class="pill ${pill[d.st][0]}">${pill[d.st][1]}</span></div>
-      <div class="meta"><span>${d.side} · ${d.d}</span><b style="color:var(--teal)">+${$$(pick(d))}</b></div></button>`).join("") + `</div>`;
+      <div class="s" style="margin-top:6px">${d.side} · ${d.d}</div>
+      <div class="dealamt"><span>${title}</span><b>+${$$(pick(d))}</b></div></button>`).join("") + `</div>`;
 }
 views.deal = function (i) {
   const d = S.deals[i]; if (!d) return views.in();

@@ -146,3 +146,9 @@ textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radiu
  #app{min-height:0}
 }
 .body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+
+/* deal cards: amount on its own line, well clear of the card edge */
+.card{padding:14px 18px}
+.dealamt{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.dealamt span{font-size:13px;color:var(--mut)}
+.dealamt b{font-size:22px;color:var(--teal)}
