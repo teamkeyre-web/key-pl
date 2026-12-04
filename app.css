@@ -137,3 +137,12 @@ textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radiu
 .btn{border-color:var(--teal);color:var(--teal-d)}.btn.pri{background:var(--teal);color:#fff}
 .meter i{background:var(--teal)}
 .tile{border-color:var(--line)}
+
+/* Fit the phone frame to short browser windows so nothing is cut off at the bottom */
+@media (min-width:600px){
+ html,body{height:100%}
+ body{box-sizing:border-box;padding:16px 0;align-items:flex-start}
+ #phone{height:min(820px,calc(100vh - 32px));height:min(820px,calc(100dvh - 32px))}
+ #app{min-height:0}
+}
+.body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
