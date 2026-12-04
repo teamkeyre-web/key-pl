@@ -12,11 +12,11 @@ const S = {
     { n: "Other", v: 40700, k: "Other", items: [["Office supplies", "11/22/2026", 210]] }
   ],
   deals: [
-    { a: "71 Bay St, Narragansett RI", d: "12/04/2026", side: "Buy", gci: 15840, ay: 6400, bn: 4240, net: 9840, st: "soon" },
-    { a: "14 Elm St, Cranston RI", d: "12/18/2026", side: "Buy", gci: 10260, ay: 4100, bn: 2900, net: 8100, st: "uc" },
-    { a: "22 Pine Rd, Warwick RI", d: "12/22/2026", side: "List", gci: 12300, ay: 4900, bn: 3100, net: 7250, st: "uc" },
-    { a: "9 Oak Ave, Providence RI", d: "11/20/2026", side: "List", gci: 11697, ay: 4700, bn: 2800, net: 6900, st: "closed" },
-    { a: "33 Lake Rd, Cranston RI", d: "11/12/2026", side: "Buy", gci: 13200, ay: 5300, bn: 3500, net: 8800, st: "closed" }
+    { a: "71 Bay St, Narragansett RI", ag: "James", d: "12/04/2026", side: "Buy", gci: 15840, ay: 6400, bn: 4240, net: 9840, st: "soon" },
+    { a: "14 Elm St, Cranston RI", ag: "Maria", d: "12/18/2026", side: "Buy", gci: 10260, ay: 4100, bn: 2900, net: 8100, st: "uc" },
+    { a: "22 Pine Rd, Warwick RI", ag: "Daniel", d: "12/22/2026", side: "List", gci: 12300, ay: 4900, bn: 3100, net: 7250, st: "uc" },
+    { a: "9 Oak Ave, Providence RI", ag: "Priya", d: "11/20/2026", side: "List", gci: 11697, ay: 4700, bn: 2800, net: 6900, st: "closed" },
+    { a: "33 Lake Rd, Cranston RI", ag: "Tom", d: "11/12/2026", side: "Buy", gci: 13200, ay: 5300, bn: 3500, net: 8800, st: "closed" }
   ]
 };
 const pill = { soon: ["p-soon", "Closing soon"], uc: ["p-uc", "Under Contract"], closed: ["p-done", "Closed"] };
@@ -76,14 +76,14 @@ const views = {
 function dealsView(title, sub, pick) {
   return header(title) + `<div class="body"><div class="sub">${sub} · will come from the P&amp;S files</div>` +
     S.deals.map((d, i) => `<button class="card" onclick="go('#/deal/${i}')"><div class="row"><div class="t">${esc(d.a)}</div><span class="pill ${pill[d.st][0]}">${pill[d.st][1]}</span></div>
-      <div class="s" style="margin-top:6px">${d.side} · ${d.d}</div>
+      <div class="s" style="margin-top:6px">Agent: <b>${esc(d.ag)}</b></div><div class="s">${d.side} · ${d.d}</div>
       <div class="dealamt"><span>${title}</span><b>+${$$(pick(d))}</b></div></button>`).join("") + `</div>`;
 }
 views.deal = function (i) {
   const d = S.deals[i]; if (!d) return views.in();
   const exp = d.gci - d.net - 0, agent = d.gci - d.ay - d.bn;
   return header("Deal") + `<div class="body"><div class="card" style="cursor:default"><div class="row"><div class="t">${esc(d.a)}</div><span class="pill ${pill[d.st][0]}">${pill[d.st][1]}</span></div>
-    <div class="kv"><span>Side</span><b>${d.side}</b></div><div class="kv"><span>Date</span><b>${d.d}</b></div></div>
+    <div class="kv"><span>Agent</span><b>${esc(d.ag)}</b></div><div class="kv"><span>Side</span><b>${d.side}</b></div><div class="kv"><span>Date</span><b>${d.d}</b></div></div>
     <div class="grp"><div class="gh">Mini P&amp;L</div>
       <div class="kv"><span>Gross commission</span><b>${$$(d.gci)}</b></div>
       <div class="kv"><span>Agent share</span><b>−${$$(Math.max(agent, 0))}</b></div>
