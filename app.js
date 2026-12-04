@@ -43,9 +43,9 @@ const views = {
     <div class="hdr home"><div class="brand">KEY<small>REAL ESTATE</small></div>
       <div class="greet"><div class="av">A</div><span>Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening"}, Alan</span></div></div>
     <div class="body">
-      <button class="newbtn" onclick="openAdd()"><span class="mic">＋</span><span><b>Add money out</b><span>Type or talk, saves right away</span></span></button>
+      <button class="newbtn" onclick="openAdd()"><span class="mic">+</span><span><b>Add money out</b><span>Type or talk, saves right away</span></span></button>
       ${chips()}
-      <div class="stat"><div class="s">Net profit (after expenses)</div><div class="big" style="color:#2f855a">${$$(net)}</div>
+      <div class="stat np"><div class="s">Net profit (after expenses)</div><div class="big" style="color:var(--teal)">${$$(net)}</div>
         <div class="s" style="margin-top:8px">Money in</div><div class="meter"><i style="width:100%"></i></div>
         <div class="s" style="margin-top:8px">Money out</div><div class="meter"><i style="width:${Math.round(S.out * f / inn * 100)}%;background:#9bb0b3"></i></div></div>
       <div class="grid">
@@ -76,7 +76,7 @@ const views = {
 function dealsView(title, sub, pick) {
   return header(title) + `<div class="body"><div class="sub">${sub} · will come from the P&amp;S files</div>` +
     S.deals.map((d, i) => `<button class="card" onclick="go('#/deal/${i}')"><div class="row"><div class="t">${esc(d.a)}</div><span class="pill ${pill[d.st][0]}">${pill[d.st][1]}</span></div>
-      <div class="meta"><span>${d.side} · ${d.d}</span><b style="color:#2f855a">+${$$(pick(d))}</b></div></button>`).join("") + `</div>`;
+      <div class="meta"><span>${d.side} · ${d.d}</span><b style="color:var(--teal)">+${$$(pick(d))}</b></div></button>`).join("") + `</div>`;
 }
 views.deal = function (i) {
   const d = S.deals[i]; if (!d) return views.in();

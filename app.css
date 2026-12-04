@@ -123,3 +123,17 @@ textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radiu
 @keyframes nin{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
 
 .tile .s{margin:0}
+
+/* KEY P&L look: teal header, charcoal button, gray body (brand teal #1F8F8D, charcoal #343433) */
+:root{--teal:#1F8F8D;--teal-d:#176d6b;--teal-l:#e3f2f1;--char:#343433;--bg:#eef0f0;--line:#d9dede}
+.newbtn{background:var(--char);box-shadow:0 4px 12px rgba(52,52,51,.28)}
+.newbtn .mic{width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;flex:none}
+.stat.np{border-top:4px solid var(--teal)}
+.tile .ico{background:var(--teal);color:#fff}
+.latest{background:var(--char);color:#fff}.latest small{color:#9fd5d3}
+.p-uc,.p-prog{color:var(--teal-d);background:var(--teal-l)}
+.gh{background:var(--teal)}
+.chip.on{background:var(--teal);border-color:var(--teal)}
+.btn{border-color:var(--teal);color:var(--teal-d)}.btn.pri{background:var(--teal);color:#fff}
+.meter i{background:var(--teal)}
+.tile{border-color:var(--line)}
