@@ -51,7 +51,7 @@ const views = {
       <div class="grid">
         <button class="tile" onclick="go('#/in')"><span class="ico">↓</span>Money in<span class="s" style="margin:0;font-weight:400">${$$(inn)}</span></button>
         <button class="tile" onclick="go('#/out')"><span class="ico">↑</span>Money out<span class="s" style="margin:0;font-weight:400">${$$(S.out * f)}</span></button>
-        <button class="tile" onclick="go('#/ay')"><span class="ico">$</span>AY commission<span class="s" style="margin:0;font-weight:400">${$$(BASE.ay * f)}</span></button>
+        <button class="tile" onclick="go('#/ay')"><span class="ico">$</span>Team payout<span class="s" style="margin:0;font-weight:400">${$$(BASE.ay * f)}</span></button>
         <button class="tile" onclick="go('#/bn')"><span class="ico">⌂</span>Brokerage net<span class="s" style="margin:0;font-weight:400">${$$(BASE.bn * f)}</span></button>
       </div>
       <div class="latest"><small>Latest update</small>${esc(S.latest)}</div>
@@ -70,7 +70,7 @@ const views = {
       c.items.map((x, j) => `<div class="task"><span class="dotl"></span><div style="flex:1"><div class="tt">${esc(x[0])}${x[3] ? ' <span class="pill p-prog">New</span>' : ""}</div><div class="s">${x[1]}</div></div><b style="color:var(--red)">−${$$(x[2])}</b></div>`).join("") + `</div></div>`;
   },
   in() { return dealsView("Money in", "Closed and scheduled deals · sample", d => d.net); },
-  ay() { return dealsView("AY commission", "AY column by deal · sample", d => d.ay); },
+  ay() { return dealsView("Team payout", "Payout by deal · sample", d => d.ay); },
   bn() { return dealsView("Brokerage net", "Brokerage Net column by deal · sample", d => d.bn); }
 };
 function dealsView(title, sub, pick) {
@@ -86,7 +86,7 @@ views.deal = function (i) {
     <div class="grp"><div class="gh">Mini P&amp;L</div>
       <div class="kv"><span>Gross commission</span><b>${$$(d.gci)}</b></div>
       <div class="kv"><span>Agent share</span><b>−${$$(Math.max(agent, 0))}</b></div>
-      <div class="kv"><span>AY (team commission)</span><b>${$$(d.ay)}</b></div>
+      <div class="kv"><span>Team payout</span><b>${$$(d.ay)}</b></div>
       <div class="kv"><span>Brokerage net</span><b>${$$(d.bn)}</b></div>
       <div class="kv"><span>Net to team</span><b style="color:#2f855a">${$$(d.net)}</b></div></div>
     <p class="note">Sample numbers. The real version reads the P&amp;S file for each deal.</p></div>`;
